@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basis Content Rewrite Portfolio | Nahid Noori</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #ffffff;
+            padding: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #2d2d2d 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header .subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+        
+        .header .author {
+            font-size: 16px;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+        
+        .intro {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+        
+        .intro h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        
+        .intro p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .strategy-box {
+            background: #f8f9fa;
+            border-left: 4px solid #000;
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 4px;
+        }
+        
+        .strategy-box h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        .strategy-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .strategy-box li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .strategy-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .article-section {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 0 40px;
+            border-top: 2px solid #e0e0e0;
+            padding-top: 60px;
+        }
+        
+        .article-header {
+            margin-bottom: 40px;
+        }
+        
+        .article-header h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .article-header .meta {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        
+        .article-header .tagline {
+            font-size: 20px;
+            color: #555;
+            font-style: italic;
+            margin-top: 16px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: #000;
+        }
+        
+        .tab.active {
+            color: #000;
+            border-bottom-color: #000;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .rewritten-content {
+            background: #ffffff;
+            padding: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .rewritten-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            margin-top: 32px;
+            font-weight: 600;
+        }
+        
+        .rewritten-content h3:first-child {
+            margin-top: 0;
+        }
+        
+        .rewritten-content p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+        
+        .rewritten-content ul {
+            margin: 20px 0;
+            padding-left: 24px;
+        }
+        
+        .rewritten-content li {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+        
+        .rewritten-content strong {
+            font-weight: 600;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 32px 0;
+        }
+        
+        .comparison-box {
+            padding: 24px;
+            border-radius: 8px;
+        }
+        
+        .original-box {
+            background: #fff5f5;
+            border: 1px solid #ffcccc;
+        }
+        
+        .rewritten-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .comparison-box h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .comparison-box p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .commentary {
+            background: #fffbeb;
+            border-left: 4px solid #fbbf24;
+            padding: 24px;
+            margin: 24px 0;
+            border-radius: 4px;
+        }
+        
+        .commentary h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #92400e;
+        }
+        
+        .commentary p {
+            font-size: 16px;
+            color: #78350f;
+            margin-bottom: 12px;
+        }
+        
+        .commentary ul {
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+        
+        .commentary li {
+            color: #78350f;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .article-section {
+                padding: 0 20px;
+            }
+        }
+        
+        .cta {
+            background: #000;
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+        
+        .cta a {
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            background: #333;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        .cta a:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Basis Content Rewrite Portfolio</h1>
+        <div class="subtitle">Strategic Content Transformation for Technical Audiences</div>
+        <div class="author">Prepared by Nahid Noori | Narratives & Communications Lead Candidate</div>
+    </div>
+
+    <div class="intro">
+        <h2>Executive Summary</h2>
+        <p>This portfolio demonstrates a strategic approach to rewriting Basis's published content with three key objectives:</p>
+        
+        <div class="strategy-box">
+            <h3>Strategic Objectives</h3>
+            <ul>
+                <li><strong>Attract best-in-class ML/Engineering talent</strong> by speaking their language and framing problems in ways that resonate with systems thinkers</li>
+                <li><strong>Establish Basis as a thought leader</strong> at the intersection of AI and accounting through stronger, more provocative writing</li>
+                <li><strong>Build a distinctive brand voice</strong> that's confident, urgent, and honest about the magnitude of what's being built</li>
+            </ul>
+        </div>
+
+        <p><strong>What Changed Across All Three Articles:</strong></p>
+        <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 8px 0;">→ <strong>Pace:</strong> Shorter paragraphs, punchier sentences, more white space for urgency</li>
+            <li style="padding: 8px 0;">→ <strong>Voice:</strong> Removed corporate hedging, added confident declarations</li>
+            <li style="padding: 8px 0;">→ <strong>Metaphors:</strong> Tech-native language (systems, infrastructure, operating systems) for target audience</li>
+            <li style="padding: 8px 0;">→ <strong>Structure:</strong> Clear section headers that guide readers through problem → solution → proof → vision</li>
+            <li style="padding: 8px 0;">→ <strong>Stakes:</strong> Made consequences explicit and urgent throughout</li>
+        </ul>
+    </div>
+
+    <!-- ARTICLE 1 -->
+    <div class="article-section" id="article1">
+        <div class="article-header">
+            <div class="meta">Article 1 of 3</div>
+            <h2>The Unsung Infrastructure of Civilization Is Breaking</h2>
+            <div class="tagline">Original: "Accounting is the unsung hero of modern prosperity"</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('article1', 'rewrite')">Rewritten Article</button>
+            <button class="tab" onclick="showTab('article1', 'comparison')">Before/After Comparison</button>
+            <button class="tab" onclick="showTab('article1', 'strategy')">Strategic Commentary</button>
+        </div>
+
+        <div id="article1-rewrite" class="tab-content active">
+            <div class="rewritten-content">
+                <p><strong>Milton Friedman held up a pencil and declared that no single person on Earth could make it.</strong> He was illustrating how capitalism coordinates the invisible labor of thousands—the logger, the graphite miner, the rubber tapper, the freight hauler—into a 10-cent miracle.</p>
+
+                <p>But Friedman left out the most important part: None of this coordination happens without accounting. Markets don't self-organize through magic. They organize because someone, somewhere, is measuring value, tracking obligations, and making the numbers add up.</p>
+
+                <p>Accounting is the invisible operating system of modern civilization. And right now, it's running out of memory.</p>
+
+                <h3>The system is buckling under its own complexity</h3>
+
+                <p>Every wave of progress—industrialization, globalization, the internet—has multiplied the number of transactions that need tracking. Tax codes metastasize. Regulations compound. The economic engine generates more data every year, and accounting hasn't scaled to match.</p>
+
+                <p>The profession is bleeding talent. Experienced accountants are retiring. Young people aren't replacing them. Firms are understaffed and overwhelmed. The Pentagon has failed its seventh consecutive audit. Companies' internal controls are breaking down in real time.</p>
+
+                <p>We're not keeping up. And AI is about to make everything exponentially more complicated.</p>
+
+                <p>Soon, non-biological entities will participate in the economy—agents negotiating contracts, making purchases, managing portfolios. We're adding a new class of economic actors before we've figured out how to account for the ones we already have.</p>
+
+                <p>If accounting can't evolve fast enough, we risk stalling the AI revolution just as it's beginning. Progress will hit a wall not because the technology failed, but because we couldn't measure what it was doing.</p>
+
+                <h3>What accountants actually need</h3>
+
+                <p>Here's what accountants don't need: more software.</p>
+
+                <p>Every accountant already drowns in software—dozens of tools that don't talk to each other, that break when workflows deviate slightly, that require constant hand-holding. Software built through a game of telephone from stakeholder to PM to engineer, resulting in something narrow, brittle, and useless the moment real complexity shows up.</p>
+
+                <p>What accountants actually need is a colleague. Someone who understands accounting deeply, learns the nuances of each client, works independently, and reports back with results. Not a chatbot that makes you feel productive while accomplishing nothing. An agent that does real work.</p>
+
+                <p>That's what we built.</p>
+
+                <h3>Three bets we made from day one</h3>
+
+                <p><strong>1. Agents over chatbots</strong><br>
+                Most AI tools for professionals are glorified search interfaces. They help you find information faster, draft emails, summarize documents. Useful, sure. Revolutionary? No.</p>
+
+                <p>Basis agents do actual work. They onboard onto engagements, execute accounting workflows, and report back with completed tasks. Doers, not talkers.</p>
+
+                <p><strong>2. Understanding over memorization</strong><br>
+                Accounting isn't one-size-fits-all. Every client has different practices. Every engagement has different requirements. Most software is too rigid to handle this—it memorizes a narrow set of workflows and breaks the moment reality deviates.</p>
+
+                <p>Basis is built system-first to understand accounting principles, adapt to the specific engagement, and pick up new workflows without retraining. It learns, not just recalls.</p>
+
+                <p><strong>3. Colleague, not competitor</strong><br>
+                We sell exclusively to accountants. We don't compete with them by building "new" accounting firms or selling directly to their clients.</p>
+
+                <p>Basis is designed for expert accountants who want leverage, not replacement. The best accountants will use AI to become 10x more effective. We're building the tool that makes that possible.</p>
+
+                <h3>The results speak for themselves</h3>
+
+                <p>We've deployed with a select group of top 100 accounting firms in the US. When measured, Basis saves up to 30% of total engagement time. That's not efficiency at the margins—that's getting a third of your life back.</p>
+
+                <p>Revenue increased 10x in recent months. A quarter of all work Basis has ever completed happened in the last two months alone. Not because we're selling harder, but because accountants who use it can't imagine going back.</p>
+
+                <p>As one firm leader put it: "Basis is the most exciting new technology I've seen in my career."</p>
+
+                <p>More importantly, accountants report feeling re-energized. They're excited again. Busy season doesn't feel like drowning anymore—it feels like building something at the frontier of the profession.</p>
+
+                <h3>What's next</h3>
+
+                <p>AI is kicking off a new industrial revolution. Every sector will be transformed. But accounting is foundational—it's the infrastructure that everything else runs on. If we don't get this right, nothing else matters.</p>
+
+                <p>Until now, we've been auditioning. Proving the technology works. Earning trust with top firms. Refining our approach.</p>
+
+                <p>Now we're done auditioning.</p>
+
+                <p>Basis is doing real work, in the real economy, at scale. Next, we're going from dozens of agents to hundreds behind every accountant. The opportunity is massive. The roadmap is aggressive. The stakes couldn't be higher.</p>
+
+                <p>We're looking for a few very intense people who want to build at the frontier. People who understand that the boring infrastructure is actually the most important thing to get right. People who want to build a generational company, not just a successful product.</p>
+
+                <p>If that's you, let's talk.</p>
+            </div>
+        </div>
+
+        <div id="article1-comparison" class="tab-content">
+            <h3>Key Transformations</h3>
+            
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Headline</h4>
+                    <p>"Accounting is the unsung hero of modern prosperity"</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Headline</h4>
+                    <p>"The Unsung Infrastructure of Civilization Is Breaking"</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p><strong>More urgent and provocative:</strong> "Is breaking" creates immediate tension vs. the static "hero" framing. Engineers respond to systems under stress.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Opening</h4>
+                    <p>"This scale of coordination is only possible because of accounting. Accounting is the quiet engine that lets us measure, trust, and manage the complex web of economic activities."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Opening</h4>
+                    <p>"Accounting is the invisible operating system of modern civilization. And right now, it's running out of memory."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p><strong>Tech-native metaphor:</strong> "Operating system" and "running out of memory" speaks directly to ML/eng talent. Makes the abstract concrete and creates urgency.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Problem Statement</h4>
+                    <p>"Meanwhile, firms are increasingly understaffed, as experienced accountants are retiring, and fewer young professionals are stepping in to replace them. We are literally outnumbered."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Problem Statement</h4>
+                    <p>"The profession is bleeding talent. Experienced accountants are retiring. Young people aren't replacing them. Firms are understaffed and overwhelmed. The Pentagon has failed its seventh consecutive audit. Companies' internal controls are breaking down in real time."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <ul>
+                    <li>Removed hedging ("Meanwhile," "literally")</li>
+                    <li>Shorter sentences create urgency</li>
+                    <li>Added concrete examples (Pentagon audit)</li>
+                    <li>Visceral imagery ("bleeding talent," "breaking down in real time")</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="article1-strategy" class="tab-content">
+            <div class="strategy-box">
+                <h3>Overall Editorial Strategy for Article 1</h3>
+                
+                <p><strong>Target Audience:</strong> ML/Engineering talent who need to understand why accounting infrastructure matters</p>
+                
+                <p><strong>Strategic Shifts:</strong></p>
+                <ul>
+                    <li><strong>Pace:</strong> Shorter paragraphs and punchier sentences create urgency. White space gives readers room to absorb the stakes.</li>
+                    <li><strong>Metaphors:</strong> "Operating system," "running out of memory," "hit a wall"—all speak to technical audiences</li>
+                    <li><strong>Voice:</strong> Removed passive constructions and corporate hedging. Every claim is confident and declarative.</li>
+                    <li><strong>Stakes:</strong> Made consequences explicit: "Progress will hit a wall not because the technology failed, but because we couldn't measure what it was doing"</li>
+                    <li><strong>Structure:</strong> Clear problem → solution → proof → vision arc</li>
+                </ul>
+
+                <p><strong>What Works About This Approach:</strong></p>
+                <ul>
+                    <li>Frames accounting as infrastructure problem (engineers love infrastructure)</li>
+                    <li>Shows respect for complexity without dumbing it down</li>
+                    <li>Demonstrates momentum with concrete metrics</li>
+                    <li>Makes it clear this is a hard, important problem worth solving</li>
+                    <li>Recruiting pitch filters for "very intense people" who want to build at the frontier</li>
+                </ul>
+
+                <p><strong>What Was Preserved:</strong></p>
+                <ul>
+                    <li>The Friedman pencil example (it's effective)</li>
+                    <li>The three core principles (agents/understanding/colleague)</li>
+                    <li>The traction numbers (they're strong)</li>
+                    <li>The urgency about AI timing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARTICLE 2 -->
+    <div class="article-section" id="article2">
+        <div class="article-header">
+            <div class="meta">Article 2 of 3</div>
+            <h2>A New Discipline Is Emerging</h2>
+            <div class="tagline">Original: "We're Hiring Agent Managers"</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('article2', 'rewrite')">Rewritten Article</button>
+            <button class="tab" onclick="showTab('article2', 'comparison')">Before/After Comparison</button>
+            <button class="tab" onclick="showTab('article2', 'strategy')">Strategic Commentary</button>
+        </div>
+
+        <div id="article2-rewrite" class="tab-content active">
+            <div class="rewritten-content">
+                <p>People who orchestrate workers are managers. People who orchestrate software are engineers.</p>
+
+                <p>People who orchestrate general intelligence inside software? We don't have a name for them yet. We don't have training programs. We don't even have a consensus on what skills matter.</p>
+
+                <p>But we need them. Desperately.</p>
+
+                <p>Welcome to Agent Management—the most important job category you've never heard of.</p>
+
+                <h3>Why Engineering and Management Are Different Worlds</h3>
+
+                <p>Every tech company has learned this the hard way: Your best engineer doesn't automatically become your best manager. Often, they become your most miserable employee.</p>
+
+                <p>Engineering is about building deterministic systems. You write unit tests. You debug. You isolate the problem, patch the issue, deploy the fix. The system either works or it doesn't.</p>
+
+                <p>Management is about building human systems. You can't debug a person. You can't attach a profiler to someone's brain and figure out why they missed the deadline. Human systems run on incentives, communication, trust, and context that changes daily.</p>
+
+                <p>Imagine going from writing a unit test to conducting a 360 review. Two completely different skill sets. Two completely different ways of thinking.</p>
+
+                <p>That's why great management is rare—and why managing AI agents is going to be even harder.</p>
+
+                <h3>Management Gets Exponentially Harder As Intelligence Increases</h3>
+
+                <p>Managing assembly line workers? Clear instructions, measurable output, straightforward evaluation.</p>
+
+                <p>Managing outsourced contractors? Defined guidelines, predictable outcomes, objective metrics.</p>
+
+                <p>Managing professional knowledge workers? Now you need clear goals without micromanaging. You need to communicate with precision while allowing autonomy. You need to evaluate performance on outcomes that might take months to materialize.</p>
+
+                <p>Managing executive teams? Even more complex. Strategic oversight across long time horizons. Extensive autonomy. Evaluation based on judgment calls that might not pay off for years.</p>
+
+                <p>The pattern is clear: As intelligence and autonomy increase, management becomes exponentially more difficult.</p>
+
+                <p>Now imagine scaling this beyond human intelligence entirely.</p>
+
+                <h3>Managing Alien Intelligence</h3>
+
+                <p>AI isn't human. But it's also not software in any traditional sense.</p>
+
+                <p>It's something stranger: An alien intelligence that can reason through ambiguous problems like a human, but scale and replicate like a for loop.</p>
+
+                <p><strong>The contradictions are disorienting:</strong></p>
+                <ul>
+                    <li>Non-deterministic, yet you can run 100 instances in parallel</li>
+                    <li>Capable of nuanced judgment, yet you can version-control its "brain"</li>
+                    <li>Needs clear goals and feedback, yet operates at machine speed</li>
+                    <li>Can make mistakes you didn't anticipate, yet never gets tired or distracted</li>
+                </ul>
+
+                <p>Managing these non-human intelligences requires synthesizing lessons from both engineering and management—but it also demands an entirely new playbook.</p>
+
+                <p><strong>The best Agent Managers will:</strong></p>
+                <ul>
+                    <li>Build intuition for how these alien minds work</li>
+                    <li>Design evaluation frameworks for non-deterministic systems</li>
+                    <li>Orchestrate teams of agents the way executives orchestrate departments</li>
+                    <li>Iterate constantly, because we're inventing this discipline in real time</li>
+                </ul>
+
+                <p>Some of the best Agent Managers will be amazing engineers. Some will be amazing managers. Some might be neither—they'll just have the right instincts for coordinating intelligence that doesn't think like we do.</p>
+
+                <h3>From Assembly Line to Executive Suite</h3>
+
+                <p>Five years ago, applied ML meant training models for narrow, well-defined tasks. You had clear inputs, clear outputs, and clear evaluation metrics. It was like managing assembly line workers—measure throughput, optimize for consistency.</p>
+
+                <p>Today's ML models are more like knowledge workers. They handle general classes of problems. They exercise judgment. They operate with autonomy. Success becomes harder to measure.</p>
+
+                <p>Tomorrow's agentic systems will be like managing executives who oversee specialized teams. You'll need to:</p>
+                <ul>
+                    <li>Articulate goals without micromanaging the implementation</li>
+                    <li>Provide precise instructions that eliminate ambiguity while allowing creativity</li>
+                    <li>Design sophisticated evaluations that capture nuanced performance</li>
+                    <li>Give meaningful feedback that improves future behavior</li>
+                </ul>
+
+                <p>We're moving from "get the model to complete a task" to "manage a team of models to run a department."</p>
+
+                <p>This isn't just a bigger version of what we've been doing. It's a fundamentally different discipline.</p>
+
+                <h3>Evals Are Still Underrated</h3>
+
+                <p>Here's the central challenge: As models become more capable, we give them more autonomy. As they gain more autonomy, they perform more valuable tasks. As the tasks become more valuable, evaluation becomes exponentially more complex.</p>
+
+                <p>This is the same reason evaluating executives is notoriously difficult. How do you measure a decision that won't pay off for three years? How do you evaluate judgment when the alternative scenarios are unknowable?</p>
+
+                <p>Agentic systems face the same problem—except they're making thousands of micro-decisions per hour, not one strategic decision per quarter.</p>
+
+                <p>Mastering evaluation frameworks will be the bottleneck. The companies that figure out how to reliably assess agent performance will be the ones that can deploy intelligence at scale.</p>
+
+                <p>Evals aren't just a technical challenge. They're the challenge.</p>
+
+                <h3>ML Research Becomes Even More Critical</h3>
+
+                <p>Agent Management only works if the agents themselves are capable. You can't coach mediocrity into excellence—not with humans, not with AI.</p>
+
+                <p>That's where ML research comes in. Unlike human employees, we can actually improve the models themselves. We can fine-tune their reasoning. We can post-train for specific capabilities. We can peer into their "brains" and make targeted improvements.</p>
+
+                <p><strong>This creates a powerful feedback loop:</strong></p>
+                <ul>
+                    <li>Agent Managers discover what's possible (and what breaks)</li>
+                    <li>ML researchers improve the underlying models based on those insights</li>
+                    <li>Agent Managers push further into new territory</li>
+                    <li>ML researchers iterate again</li>
+                </ul>
+
+                <p>The two disciplines will drive each other forward. Better models enable better Agent Management. Better Agent Management reveals what the next generation of models needs to learn.</p>
+
+                <p>This is how we'll push the frontier of what's possible.</p>
+
+                <h3>Join Basis: Become an Agent Manager</h3>
+
+                <p>We're building the discipline of Agent Management from scratch. There's no playbook to follow. No best practices to copy. No training program to graduate from.</p>
+
+                <p>That's the opportunity.</p>
+
+                <p><strong>You'll thrive here if you:</strong></p>
+                <ul>
+                    <li>Get excited about "managing" intelligence that doesn't think like humans do</li>
+                    <li>Think in systems and can articulate how they should work</li>
+                    <li>Can design clever evaluation methods for non-deterministic systems</li>
+                    <li>Communicate with precision (ambiguity breaks everything)</li>
+                    <li>Want to work at the frontier and help define what this discipline becomes</li>
+                </ul>
+
+                <p>This role doesn't have a clear precedent. Some of the best Agent Managers will come from engineering backgrounds. Some will come from management. Some will come from neither—they'll just have the right instincts for coordinating alien intelligence.</p>
+
+                <p>If that sounds like you, we should talk.</p>
+            </div>
+        </div>
+
+        <div id="article2-comparison" class="tab-content">
+            <h3>Key Transformations</h3>
+            
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Opening</h4>
+                    <p>"People who orchestrate general intelligence inside software are… not talked about enough. Welcome to the age of Agent Management."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Opening</h4>
+                    <p>"We don't have a name for them yet. We don't have training programs. We don't even have a consensus on what skills matter. But we need them. Desperately."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Makes the gap explicit with escalating examples. "But we need them. Desperately." creates urgency through short, declarative sentences.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Alien Intelligence Section</h4>
+                    <p>"It's non-deterministic, yet you can wrap it in a for loop. It can reason through problems, yet you can run 100 instances in parallel"</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Alien Intelligence Section</h4>
+                    <p>"The contradictions are disorienting:" [followed by bulleted list of paradoxes]</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Bullet format makes paradoxes scannable. "Disorienting" is more evocative than just listing them. Shows rather than tells why this is hard.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Closing</h4>
+                    <p>"You'll thrive here if you: Are excited by the prospect of 'managing' intelligence embedded in software..."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Closing</h4>
+                    <p>"We're building the discipline from scratch. There's no playbook to follow... That's the opportunity."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Reframes "no precedent" as a feature, not a bug. Explicitly welcomes non-traditional backgrounds. More inclusive and exciting.</p>
+            </div>
+        </div>
+
+        <div id="article2-strategy" class="tab-content">
+            <div class="strategy-box">
+                <h3>Overall Editorial Strategy for Article 2</h3>
+                
+                <p><strong>Target Audience:</strong> People who might become Agent Managers (engineers, managers, or neither)</p>
+                
+                <p><strong>Strategic Shifts:</strong></p>
+                <ul>
+                    <li><strong>Central Metaphor:</strong> "Alien intelligence" is evocative and accurate—emphasizes strangeness of managing non-human minds</li>
+                    <li><strong>Progression:</strong> Assembly line → knowledge workers → executives shows clear evolution of management complexity</li>
+                    <li><strong>Inclusivity:</strong> "Some might be neither" explicitly invites non-traditional candidates</li>
+                    <li><strong>Honesty:</strong> "We're inventing this in real time" acknowledges uncertainty as exciting, not scary</li>
+                </ul>
+
+                <p><strong>What Makes This Effective:</strong></p>
+                <ul>
+                    <li>Makes abstract concepts concrete (unit tests vs 360 reviews)</li>
+                    <li>Shows why this is hard without being discouraging</li>
+                    <li>Emphasizes feedback loop between Agent Management and ML Research</li>
+                    <li>Recruiting pitch welcomes diverse backgrounds</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARTICLE 3 -->
+    <div class="article-section" id="article3">
+        <div class="article-header">
+            <div class="meta">Article 3 of 3</div>
+            <h2>The Bottleneck Has Shifted</h2>
+            <div class="tagline">Original: "Introducing Deployed Intelligence"</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('article3', 'rewrite')">Rewritten Article</button>
+            <button class="tab" onclick="showTab('article3', 'comparison')">Before/After Comparison</button>
+            <button class="tab" onclick="showTab('article3', 'strategy')">Strategic Commentary</button>
+        </div>
+
+        <div id="article3-rewrite" class="tab-content active">
+            <div class="rewritten-content">
+                <p>For the first time in history, intelligence is abundant. We can give every accountant the equivalent of a 50-person team—instantly available, always-on, infinitely scalable.</p>
+
+                <p>The constraint isn't capability anymore. It's deployment.</p>
+
+                <p>Intelligence is becoming a commodity. Knowing how to wield it is the new scarce resource.</p>
+
+                <h3>We've Changed the Tools But Not the Mental Models</h3>
+
+                <p>Here's the problem: We've given accountants the equivalent of a 50-person team, but we're still asking them to think like individual contributors.</p>
+
+                <p>That doesn't work.</p>
+
+                <p><strong>Going from doing the work yourself to directing a team of agents requires a complete shift in mindset:</strong></p>
+                <ul>
+                    <li>From "I need to complete this task" to "I need to clearly articulate what success looks like"</li>
+                    <li>From "I'll handle the edge cases as they come up" to "I need to design systems that handle edge cases automatically"</li>
+                    <li>From "I have intuition for this workflow" to "I need to make my intuition explicit enough that agents can act on it"</li>
+                </ul>
+
+                <p>This isn't just a UX problem. It's a fundamental change in how work gets done.</p>
+
+                <p>And that's the silent failure mode of most enterprise AI efforts: assuming that adding AI to existing workflows will just work. It won't.</p>
+
+                <h3>Building AI Gets the Headlines. Deploying It Will Determine Who Wins.</h3>
+
+                <p>Everyone is watching frontier models get smarter. GPT-5, Claude Opus 5, whatever comes next—the capabilities race is fascinating and important.</p>
+
+                <p>But there's a messier, arguably more important challenge that's getting less attention: Actually getting the intelligence into the hands of users to do real work.</p>
+
+                <p>We believe AGI will arrive faster than people think (short timelines) but will take far longer to diffuse through the economy (slow takeoff).</p>
+
+                <p>The friction isn't just technical. It's human. It's organizational. It's legacy software systems. It's institutional habits. It's workflows designed in an era when intelligence was scarce and human attention was the bottleneck.</p>
+
+                <p>Now intelligence is abundant and deployment is the bottleneck.</p>
+
+                <p>That's why we think deployment will matter more than most people realize.</p>
+
+                <h3>Every Wave of Software Created New Deployment Roles</h3>
+
+                <p>On-prem software required implementation managers.</p>
+
+                <p>SaaS required solution engineers.</p>
+
+                <p>Bespoke platforms required forward-deployed engineers.</p>
+
+                <p>Each wave of technology created new job categories focused on bridging the gap between what's technically possible and what's practically useful.</p>
+
+                <p>Now we're in a new wave: one defined not by implementing software, but by deploying intelligence.</p>
+
+                <p>And just like before, this wave will create entirely new roles and require entirely new skills.</p>
+
+                <h3>Wielding Intelligence Will Become the Competitive Advantage</h3>
+
+                <p>In an age of abundant intelligence, having AI isn't enough. Everyone will have access to capable models.</p>
+
+                <p><strong>The advantage will go to:</strong></p>
+                <ul>
+                    <li><strong>Individuals</strong> who learn to collaborate with AI and become 10x more productive</li>
+                    <li><strong>Companies</strong> that embed intelligence into workflows instead of bolting it on as a feature</li>
+                    <li><strong>Solution providers</strong> who master deployment and make intelligence genuinely usable</li>
+                </ul>
+
+                <p>Wielding intelligence well will separate winners from losers at every level.</p>
+
+                <p>That's not about prompting. It's about fundamentally redesigning how work gets done. It's about changing mental models. It's about embedding AI so deeply that it feels like second nature.</p>
+
+                <p>This is the hard part. And it's where most companies will fail.</p>
+
+                <h3>What Deployed Intelligence Actually Looks Like</h3>
+
+                <p>Deployed Intelligence means guiding organizations through the shift from software-driven work to intelligence-driven work.</p>
+
+                <p>In practice, that means:</p>
+
+                <p>The Deployed Intelligence team parachutes into customer organizations, learns their unique context, and gives them the tools to redesign workflows around intelligent agents.</p>
+
+                <p><strong>We're on the front lines, figuring out:</strong></p>
+                <ul>
+                    <li>How to help accountants shift from doing work to directing teams of agents</li>
+                    <li>Which workflows can be fully automated vs. which need human oversight</li>
+                    <li>How to design evaluation frameworks that give users confidence in agent outputs</li>
+                    <li>How to handle the organizational change management required when 30% of work suddenly gets done differently</li>
+                </ul>
+
+                <p>This isn't about installing software. It's about transforming how work happens.</p>
+
+                <p>And it's messy. Every customer is different. Every workflow has nuances. There's no playbook—we're writing it as we go.</p>
+
+                <h3>Join the Deployed Intelligence Team</h3>
+
+                <p>This role is for people who look at how work gets done and immediately see how it could be better.</p>
+
+                <p><strong>You'll thrive here if you:</strong></p>
+                <ul>
+                    <li>Learn new technology faster than anyone else on your team—then feel compelled to teach it to everyone around you</li>
+                    <li>Can parachute into unfamiliar organizations, quickly understand their workflows, and redesign them around AI</li>
+                    <li>Think in systems and can articulate how intelligence should fit into them</li>
+                    <li>Don't need a playbook—you'd rather write one</li>
+                    <li>Get energized by the messy, human side of deployment (not just the technical side)</li>
+                </ul>
+
+                <p>Whether you're an accountant who's always been the most technical person on your team, or an engineer who loves talking to customers, or something else entirely—if you understand that deployment will define the AI era, we should talk.</p>
+
+                <p>The future of knowledge work is being built right now. Come help us build it.</p>
+            </div>
+        </div>
+
+        <div id="article3-comparison" class="tab-content">
+            <h3>Key Transformations</h3>
+            
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Opening</h4>
+                    <p>"Intelligence is becoming abundant. Putting it to work remains hard."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Opening</h4>
+                    <p>"The constraint isn't capability anymore. It's deployment. Intelligence is becoming a commodity. Knowing how to wield it is the new scarce resource."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Flips the narrative from "building AI is hard" to "deploying AI is hard." Makes the thesis crystal clear immediately.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Problem Statement</h4>
+                    <p>"We've changed the tools to do the job, but not the mental models."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Problem Statement</h4>
+                    <p>"We've given accountants a 50-person team, but we're still asking them to think like individual contributors. That doesn't work."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Makes abstract problem concrete. Shows specific mental shifts required with "From X to Y" structure.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-box original-box">
+                    <h4>Original Deployment Waves</h4>
+                    <p>"Over the last two decades, we've seen several waves of software deployment models..."</p>
+                </div>
+                <div class="comparison-box rewritten-box">
+                    <h4>Rewritten Deployment Waves</h4>
+                    <p>"On-prem software required implementation managers. SaaS required solution engineers. Bespoke platforms required forward-deployed engineers."</p>
+                </div>
+            </div>
+            
+            <div class="commentary">
+                <h4>Why This Works</h4>
+                <p>Short declarative sentences create rhythm. Parallel structure makes the pattern obvious and memorable.</p>
+            </div>
+        </div>
+
+        <div id="article3-strategy" class="tab-content">
+            <div class="strategy-box">
+                <h3>Overall Editorial Strategy for Article 3</h3>
+                
+                <p><strong>Target Audience:</strong> People who could join the Deployed Intelligence team (accountants, engineers, or hybrids)</p>
+                
+                <p><strong>Strategic Shifts:</strong></p>
+                <ul>
+                    <li><strong>Core Thesis:</strong> "Intelligence is abundant, deployment is the bottleneck" crystallized in memorable way</li>
+                    <li><strong>Short timelines, slow takeoff:</strong> Six words that capture the entire deployment challenge</li>
+                    <li><strong>Concrete Examples:</strong> Shows what Deployed Intelligence actually does (not just concepts)</li>
+                    <li><strong>Honesty:</strong> "It's messy" and "no playbook" acknowledges difficulty as exciting</li>
+                </ul>
+
+                <p><strong>What Makes This Effective:</strong></p>
+                <ul>
+                    <li>Makes deployment feel as important as building (flips conventional wisdom)</li>
+                    <li>Shows specific workflow transformations required</li>
+                    <li>Recruiting pitch welcomes diverse backgrounds explicitly</li>
+                    <li>Ends with mission ("future of knowledge work") not just job description</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>Let's Build Basis's Narrative Together</h2>
+        <p>These rewrites demonstrate how strategic content transformation can attract world-class talent and establish category leadership. I'm excited to bring this approach to Basis as your Narratives & Communications Lead.</p>
+        <a href="mailto:me@nahid.co">Get in Touch</a>
+    </div>
+
+    <script>
+        function showTab(article, tabName) {
+            // Hide all tabs for this article
+            const articleContent = document.querySelectorAll(`#${article} .tab-content`);
+            articleContent.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs for this article
+            const tabs = document.querySelectorAll(`#${article} .tab`);
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(`${article}-${tabName}`).classList.add('active');
+        
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
